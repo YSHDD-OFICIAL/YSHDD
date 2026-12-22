@@ -1,0 +1,59 @@
+<resources>
+    <string name="app_name">YSHDD Music</string>
+    <string name="brand_title">YSHDD MUSIC</string>
+    <string name="brand_subtitle">Plataforma musical y audiovisual urbana</string>
+
+    <!-- Navegación -->
+    <string name="nav_home">Inicio</string>
+    <string name="nav_music">Música</string>
+    <string name="nav_genres">Géneros</string>
+    <string name="nav_videos">Videos</string>
+    <string name="nav_artists">Artistas</string>
+    <string name="nav_albums">Álbumes</string>
+    <string name="nav_playlists">Playlists</string>
+    <string name="nav_favorites">Favoritos</string>
+    <string name="nav_search">Buscar</string>
+    <string name="nav_account">Mi cuenta</string>
+    <string name="nav_library">Biblioteca</string>
+    <string name="nav_admin">Panel admin</string>
+
+    <!-- Autenticación -->
+    <string name="auth_sign_in_google">Continuar con Google</string>
+    <string name="auth_sign_out">Cerrar sesión</string>
+    <string name="auth_tagline">Música, videoclips oficiales y lanzamientos en un espacio curado.</string>
+    <string name="auth_security_note">Acceso protegido mediante Google Sign-In y Cloud Firestore.</string>
+
+    <!-- Etiquetas honestas -->
+    <string name="demo_banner_title">Catálogo de demostración</string>
+    <string name="demo_banner_body">No se incluyen lanzamientos reales inventados de YSHDD. El administrador autorizado puede publicar contenido real desde el panel privado.</string>
+    <string name="demo_badge">DEMO</string>
+    <string name="storage_notice">Firebase Storage no está provisionado en esta plantilla. Usa URLs HTTPS autorizadas para portadas, audio y YouTube.</string>
+
+    <!-- Secciones Inicio -->
+    <string name="home_featured_release">Lanzamiento principal</string>
+    <string name="home_recent_songs">Canciones recientes</string>
+    <string name="home_featured_albums">Álbumes destacados</string>
+    <string name="home_featured_videos">Videoclips destacados</string>
+    <string name="home_recommended_artists">Artistas recomendados</string>
+    <string name="home_upcoming_releases">Próximos lanzamientos</string>
+
+    <!-- Reproductor -->
+    <string name="player_now_playing">Reproduciendo</string>
+    <string name="player_queue">Cola de reproducción</string>
+    <string name="player_volume">Volumen</string>
+    <string name="player_play">Reproducir</string>
+    <string name="player_pause">Pausar</string>
+    <string name="player_previous">Anterior</string>
+    <string name="player_next">Siguiente</string>
+    <string name="player_demo_audio_note">Audio demo sintetizado (sin URL externa)</string>
+    <string name="player_stream_audio_note">Streaming desde URL autorizada</string>
+
+    <!-- Estados -->
+    <string name="search_placeholder">Buscar canciones, artistas, álbumes, géneros…</string>
+    <string name="error_generic">Ocurrió un error al sincronizar con la nube.</string>
+    <string name="retry">Reintentar</string>
+    <string name="close">Cerrar</string>
+    <string name="save">Guardar</string>
+    <string name="cancel">Cancelar</string>
+    <string name="delete">Eliminar</string>
+</resources>

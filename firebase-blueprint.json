@@ -1,0 +1,187 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Authenticated user account and authorization role. Read restricted to owner or admin.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Firebase Auth UID matching document ID" },
+        "displayName": { "type": "string", "description": "Display name shown in profile" },
+        "email": { "type": "string", "description": "Account email (PII)" },
+        "photoUrl": { "type": "string", "description": "Optional avatar URL" },
+        "role": { "type": "string", "enum": ["user", "admin"], "description": "Access role managed by admin" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp" },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp" }
+      },
+      "required": ["userId", "displayName", "email", "photoUrl", "role", "createdAt", "updatedAt"]
+    },
+    "FavoriteItem": {
+      "title": "FavoriteItem",
+      "description": "User-scoped favorite music, album, or video entry.",
+      "type": "object",
+      "properties": {
+        "targetId": { "type": "string", "description": "ID of favorited song, album, or video" },
+        "targetType": { "type": "string", "enum": ["song", "album", "video"] },
+        "title": { "type": "string" },
+        "subtitle": { "type": "string" },
+        "coverUrl": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["targetId", "targetType", "title", "subtitle", "coverUrl", "createdAt"]
+    },
+    "Artist": {
+      "title": "Artist",
+      "description": "Scalable artist profile supporting YSHDD and future roster additions.",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string" },
+        "bio": { "type": "string" },
+        "photoUrl": { "type": "string" },
+        "genres": { "type": "array" },
+        "instagramUrl": { "type": "string" },
+        "youtubeUrl": { "type": "string" },
+        "spotifyUrl": { "type": "string" },
+        "verified": { "type": "boolean" },
+        "demo": { "type": "boolean" },
+        "published": { "type": "boolean" },
+        "featured": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["name", "bio", "photoUrl", "genres", "instagramUrl", "youtubeUrl", "spotifyUrl", "verified", "demo", "published", "featured", "createdAt", "updatedAt"]
+    },
+    "Genre": {
+      "title": "Genre",
+      "description": "Independent music genre category extensible via admin panel.",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string" },
+        "description": { "type": "string" },
+        "accentHex": { "type": "string" },
+        "orderIndex": { "type": "integer" },
+        "published": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["name", "description", "accentHex", "orderIndex", "published", "createdAt", "updatedAt"]
+    },
+    "Album": {
+      "title": "Album",
+      "description": "Album, EP, or single release linked to artist and genre.",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string" },
+        "artistId": { "type": "string" },
+        "artistName": { "type": "string" },
+        "genreId": { "type": "string" },
+        "genreName": { "type": "string" },
+        "releaseDate": { "type": "string" },
+        "description": { "type": "string" },
+        "coverUrl": { "type": "string" },
+        "albumType": { "type": "string", "enum": ["album", "ep", "single"] },
+        "demo": { "type": "boolean" },
+        "featured": { "type": "boolean" },
+        "published": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["title", "artistId", "artistName", "genreId", "genreName", "releaseDate", "description", "coverUrl", "albumType", "demo", "featured", "published", "createdAt", "updatedAt"]
+    },
+    "Song": {
+      "title": "Song",
+      "description": "Track metadata with authorized audio URL, external links, and relational IDs.",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string" },
+        "artistId": { "type": "string" },
+        "artistName": { "type": "string" },
+        "albumId": { "type": "string" },
+        "albumTitle": { "type": "string" },
+        "genreId": { "type": "string" },
+        "genreName": { "type": "string" },
+        "releaseDate": { "type": "string" },
+        "description": { "type": "string" },
+        "coverUrl": { "type": "string" },
+        "audioUrl": { "type": "string" },
+        "externalUrl": { "type": "string" },
+        "durationSeconds": { "type": "integer" },
+        "demo": { "type": "boolean" },
+        "featured": { "type": "boolean" },
+        "published": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["title", "artistId", "artistName", "albumId", "albumTitle", "genreId", "genreName", "releaseDate", "description", "coverUrl", "audioUrl", "externalUrl", "durationSeconds", "demo", "featured", "published", "createdAt", "updatedAt"]
+    },
+    "VideoItem": {
+      "title": "VideoItem",
+      "description": "Audiovisual content integrated via official YouTube links.",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string" },
+        "artistId": { "type": "string" },
+        "artistName": { "type": "string" },
+        "category": { "type": "string", "enum": ["Videoclips oficiales", "Visualizers", "Lyric videos", "Shorts", "Reels", "Detrás de cámaras", "Estrenos"] },
+        "youtubeUrl": { "type": "string" },
+        "thumbnailUrl": { "type": "string" },
+        "description": { "type": "string" },
+        "releaseDate": { "type": "string" },
+        "demo": { "type": "boolean" },
+        "featured": { "type": "boolean" },
+        "published": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["title", "artistId", "artistName", "category", "youtubeUrl", "thumbnailUrl", "description", "releaseDate", "demo", "featured", "published", "createdAt", "updatedAt"]
+    },
+    "Playlist": {
+      "title": "Playlist",
+      "description": "Curated editorial or user-owned playlist.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string" },
+        "title": { "type": "string" },
+        "description": { "type": "string" },
+        "coverUrl": { "type": "string" },
+        "visibility": { "type": "string", "enum": ["public", "private"] },
+        "songIds": { "type": "array" },
+        "demo": { "type": "boolean" },
+        "featured": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "title", "description", "coverUrl", "visibility", "songIds", "demo", "featured", "createdAt", "updatedAt"]
+    },
+    "Release": {
+      "title": "Release",
+      "description": "Featured and upcoming release announcements.",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string" },
+        "artistId": { "type": "string" },
+        "artistName": { "type": "string" },
+        "releaseType": { "type": "string", "enum": ["Sencillo", "Álbum", "EP", "Videoclip", "Estreno"] },
+        "expectedDate": { "type": "string" },
+        "description": { "type": "string" },
+        "coverUrl": { "type": "string" },
+        "status": { "type": "string", "enum": ["upcoming", "featured", "released"] },
+        "demo": { "type": "boolean" },
+        "published": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["title", "artistId", "artistName", "releaseType", "expectedDate", "description", "coverUrl", "status", "demo", "published", "createdAt", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": { "schema": { "$ref": "#/entities/UserProfile" }, "description": "User profile and role document" },
+    "/users/{userId}/favorites/{favoriteId}": { "schema": { "$ref": "#/entities/FavoriteItem" }, "description": "Private user favorites" },
+    "/artists/{artistId}": { "schema": { "$ref": "#/entities/Artist" }, "description": "Artist directory" },
+    "/genres/{genreId}": { "schema": { "$ref": "#/entities/Genre" }, "description": "Music genres" },
+    "/albums/{albumId}": { "schema": { "$ref": "#/entities/Album" }, "description": "Albums, EPs, singles" },
+    "/songs/{songId}": { "schema": { "$ref": "#/entities/Song" }, "description": "Songs catalog" },
+    "/videos/{videoId}": { "schema": { "$ref": "#/entities/VideoItem" }, "description": "Audiovisual videos" },
+    "/playlists/{playlistId}": { "schema": { "$ref": "#/entities/Playlist" }, "description": "Public and private playlists" },
+    "/releases/{releaseId}": { "schema": { "$ref": "#/entities/Release" }, "description": "Upcoming and featured releases" }
+  }
+}
